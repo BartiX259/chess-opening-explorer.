@@ -11,7 +11,7 @@ class BoardUI:
     hover_handled = True
     click_handled = True
     pop_moves : callable
-    small_piece_images = [pygame.image.load('pieces/pw.png'), pygame.image.load('pieces/nw.png'), pygame.image.load('pieces/bw.png'), pygame.image.load('pieces/rw.png'), pygame.image.load('pieces/qw.png'), pygame.image.load('pieces/pwi.png'), pygame.image.load('pieces/nwi.png'), pygame.image.load('pieces/bwi.png'), pygame.image.load('pieces/rwi.png'), pygame.image.load('pieces/qwi.png')]
+    small_piece_images = [pygame.image.load('assets/pieces/pw.png'), pygame.image.load('assets/pieces/nw.png'), pygame.image.load('assets/pieces/bw.png'), pygame.image.load('assets/pieces/rw.png'), pygame.image.load('assets/pieces/qw.png'), pygame.image.load('assets/pieces/pwi.png'), pygame.image.load('assets/pieces/nwi.png'), pygame.image.load('assets/pieces/bwi.png'), pygame.image.load('assets/pieces/rwi.png'), pygame.image.load('assets/pieces/qwi.png')]
     small_piece_images = [pygame.transform.smoothscale(p, [25, 25]) for p in small_piece_images]
     
     def mouse_in(self, x1, y1, x2, y2):

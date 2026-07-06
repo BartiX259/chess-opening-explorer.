@@ -16,6 +16,13 @@ class DatabaseAccess:
     opening_name : str = 'Start Position'
     no_moves_past_stack : str = 'asd'
 
+    def __init__(self):
+        try:
+            with open("key.txt", "r") as key:
+                self.token = key.read().strip()
+        except:
+            self.token = None
+
     def access_thread(self, move_stack, move_num):
         move_stack_str = ''
         masters_url = 'https://explorer.lichess.ovh/masters'
@@ -30,10 +37,15 @@ class DatabaseAccess:
             self.active_threads -= 1
             return
         if move_stack_str not in self.cache:
-            masters_response = requests.get(masters_url)
-            peers_response = requests.get(peers_url)
+            headers = {}
+            if self.token:
+                headers["Authorization"] = f"Bearer {self.token}"
+            masters_response = requests.get(masters_url, headers=headers)
+            peers_response = requests.get(peers_url, headers=headers)
             self.active_threads -= 1
             if masters_response.status_code != 200 or peers_response.status_code != 200:
+                if masters_response.status_code == 401:
+                    print("Unauthorized")
                 return
             if self.active_threads > 0:
                 return
@@ -51,7 +63,7 @@ class DatabaseAccess:
             return
         if self.active_threads > 0:
             return
-        
+
         peers_moves = peers_json['moves']
         opening = peers_json['opening']
         if opening:
@@ -84,4 +96,4 @@ class DatabaseAccess:
         self.move_list.clear()
         self.active_threads += 1
         threading.Thread(target=self.access_thread, daemon=True, args=(move_stack,move_num)).start()
-    
+

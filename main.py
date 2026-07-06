@@ -19,7 +19,7 @@ from board_ui import BoardUI
 from database_access import DatabaseAccess
 
 
-stockfish = Stockfish("E:\Programy\stockfish\stockfish-windows-x86-64-avx2.exe")
+stockfish = Stockfish("stockfish")
 rendering = Rendering()
 board_interaction = BoardInteraction()
 ui = UI()
@@ -42,11 +42,11 @@ timer = pygame.time.Clock()
 fps = 60
 rendering.screen = screen
 ui.screen = screen
-ui.small_font = pygame.font.Font('Rubik-Regular.ttf', 15)
-ui.font = pygame.font.Font('Rubik-Medium.ttf', 17)
-ui.big_font = pygame.font.Font('Rubik-Regular.ttf', 30)
+ui.small_font = pygame.font.Font('assets/Rubik-Regular.ttf', 15)
+ui.font = pygame.font.Font('assets/Rubik-Medium.ttf', 17)
+ui.big_font = pygame.font.Font('assets/Rubik-Regular.ttf', 30)
 board_ui.screen = screen
-board_ui.font = pygame.font.Font('Rubik-Medium.ttf', 17)
+board_ui.font = pygame.font.Font('assets/Rubik-Medium.ttf', 17)
 
 board = chess.Board()
 fen = board.fen()

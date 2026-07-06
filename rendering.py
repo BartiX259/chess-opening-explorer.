@@ -16,9 +16,9 @@ class Rendering:
     hover_move : RenderMove = None
     last_move : RenderMove = None
 
-    piece_images = [pygame.image.load('pieces/bw.png'), pygame.image.load('pieces/kw.png'), pygame.image.load('pieces/nw.png'), pygame.image.load('pieces/pw.png'), pygame.image.load('pieces/qw.png'), pygame.image.load('pieces/rw.png'), pygame.image.load('pieces/bb.png'), pygame.image.load('pieces/kb.png'), pygame.image.load('pieces/nb.png'), pygame.image.load('pieces/pb.png'), pygame.image.load('pieces/qb.png'), pygame.image.load('pieces/rb.png')]
+    piece_images = [pygame.image.load('assets/pieces/bw.png'), pygame.image.load('assets/pieces/kw.png'), pygame.image.load('assets/pieces/nw.png'), pygame.image.load('assets/pieces/pw.png'), pygame.image.load('assets/pieces/qw.png'), pygame.image.load('assets/pieces/rw.png'), pygame.image.load('assets/pieces/bb.png'), pygame.image.load('assets/pieces/kb.png'), pygame.image.load('assets/pieces/nb.png'), pygame.image.load('assets/pieces/pb.png'), pygame.image.load('assets/pieces/qb.png'), pygame.image.load('assets/pieces/rb.png')]
     piece_images = [pygame.transform.smoothscale(p, [90, 90]) for p in piece_images]
-    image_sel_sq = pygame.transform.smoothscale(pygame.image.load('pieces/sel_sq.png'), [100, 100])
+    image_sel_sq = pygame.transform.smoothscale(pygame.image.load('assets/pieces/sel_sq.png'), [100, 100])
     image_sel_sq.fill(color_sel, special_flags=pygame.BLEND_RGBA_MULT)
 
     def addv(self, v1, v2):
