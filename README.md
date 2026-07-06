@@ -1,6 +1,6 @@
-# Chess Opening Explorer & Analyzer
+# Chess Opening Explorer
 
-A Python-based desktop application built to assist chess players in exploring opening lines, analyzing positions with the Stockfish chess engine, and querying historical statistics from Lichess.
+A Python-based desktop application built to assist chess players in exploring opening lines and analyzing positions with the Stockfish chess engine.
 
 ![Application Preview](assets/example.png)
 
@@ -11,9 +11,9 @@ A Python-based desktop application built to assist chess players in exploring op
 * **Lichess Database Access:** Asynchronous querying of Lichess masters and online games database to show statistics for current opening moves.
 * **Smart UI Components:** Real-time evaluation bars, move history tracking, and support for loading custom FEN positions or PGN files directly from the clipboard.
 
-## Architecture & Technical Highlights
+## Technical Highlights
 
-* **Multithreading:** Network operations (Lichess REST API requests) and heavy computations (Stockfish calculations) run on separate daemon threads to keep the Pygame UI running smoothly at 60 FPS.
+* **Multithreading:** Network operations and heavy computations run on separate daemon threads to keep the Pygame UI running smoothly at 60 FPS.
 * **Subprocess Management:** Communicates directly with the Stockfish executable using `stdin`/`stdout` through Python’s `subprocess` module.
 * **Caching Layer:** Implements a basic in-memory caching mechanism in the database class to store API responses and avoid redundant network requests.
 
@@ -39,7 +39,7 @@ A Python-based desktop application built to assist chess players in exploring op
      stockfish = Stockfish("path/to/your/stockfish")
      ```
 
-4. **Configure the Opening Database (Optional):**
+4. **Authenticate for the Opening Database (Optional):**
    * Create a personal Lichess API token (no scopes or permissions are required):
      [Generate Lichess Token](https://lichess.org/account/oauth/token/create?description=Chess+Opening+Explorer)
    * Paste the token into `key.txt`.
